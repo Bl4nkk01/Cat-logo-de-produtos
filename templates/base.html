@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Catálogo de Produtos{% endblock %}</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f3f5f9;color:#202938;font-family:Arial,sans-serif}.container{max-width:1050px;margin:38px auto;padding:0 18px}header{background:#243b53;color:white;padding:22px 0}header .container{margin:0 auto}h1{margin:0;font-size:25px}.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #172b4d12;margin:20px 0}form.grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;align-items:end}label{display:block;font-weight:bold;font-size:13px;margin-bottom:7px}input,select{width:100%;padding:11px;border:1px solid #cbd2d9;border-radius:7px;font-size:14px}button,.btn{border:0;background:#1673d1;color:white;padding:11px 16px;border-radius:7px;cursor:pointer;text-decoration:none;display:inline-block;font-size:14px}button:hover,.btn:hover{background:#105da9}.btn.secondary{background:#64748b}.btn.danger,button.danger{background:#c0392b}.search{display:flex;gap:10px}.search input{max-width:400px}.flash{padding:12px;border-radius:7px;margin:12px 0}.success{background:#dcfce7;color:#166534}.danger{background:#fee2e2;color:#991b1b}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:12px;border-bottom:1px solid #e5e7eb}th{background:#f8fafc}td img{width:64px;height:54px;object-fit:cover;border-radius:6px}.actions{display:flex;gap:8px;align-items:center}.actions form{margin:0}.muted{color:#64748b;font-size:13px}@media(max-width:750px){form.grid{grid-template-columns:1fr}.search{flex-direction:column}table{font-size:13px}.container{margin:20px auto}.actions{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body><header><div class="container"><h1>Catálogo de Produtos</h1></div></header>
+<main class="container">
+  {% with mensagens = get_flashed_messages(with_categories=true) %}{% for categoria, mensagem in mensagens %}<div class="flash {{ categoria }}">{{ mensagem }}</div>{% endfor %}{% endwith %}
+  {% block content %}{% endblock %}
+</main></body></html>
