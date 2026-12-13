@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Movimentar estoque{% endblock %}
+{% block content %}
+<section class="card"><h2>Movimentar estoque</h2>
+{% if produtos %}
+<form action="{{ url_for('movimentar') }}" method="POST">
+<div style="max-width:520px;display:grid;gap:14px">
+  <div><label for="produto_id">Produto</label>
+    <select id="produto_id" name="produto_id" required><option value="">Selecione</option>{% for p in produtos %}<option value="{{ p.id }}">{{ p.nome }} (estoque: {{ p.estoque }})</option>{% endfor %}</select></div>
+  <div><label for="tipo">Tipo</label>
+    <select id="tipo" name="tipo" required><option value="Entrada">Entrada</option><option value="Saída">Saída</option></select></div>
+  <div><label for="quantidade">Quantidade</label><input id="quantidade" type="number" name="quantidade" step="1" required placeholder="Ex.: 10"></div>
+  <div><button type="submit">Registrar movimentação</button> <a class="btn secondary" href="{{ url_for('index') }}">Cancelar</a></div>
+</div></form>
+{% else %}
+<p>Nenhum produto cadastrado. <a href="{{ url_for('index') }}">Cadastre um produto</a> primeiro.</p>
+{% endif %}
+</section>
+{% endblock %}

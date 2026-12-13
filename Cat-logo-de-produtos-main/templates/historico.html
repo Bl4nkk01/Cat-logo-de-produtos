@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}Histórico de movimentações{% endblock %}
+{% block content %}
+<section class="card"><h2>Histórico de movimentações</h2>
+<div style="overflow-x:auto"><table><thead><tr><th>Data/Hora</th><th>Produto</th><th>Tipo</th><th>Quantidade</th></tr></thead><tbody>
+{% for m in movimentacoes %}<tr><td>{{ m.data_hora.strftime('%d/%m/%Y %H:%M:%S') }}</td><td>{{ m.produto.nome }}</td><td>{% if m.tipo == 'Entrada' %}<span class="badge-entrada">Entrada</span>{% else %}<span class="badge-saida">Saída</span>{% endif %}</td><td>{{ m.quantidade }}</td></tr>
+{% else %}<tr><td colspan="4">Nenhuma movimentação registrada.</td></tr>{% endfor %}
+</tbody></table></div></section>
+{% endblock %}
